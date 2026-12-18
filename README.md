@@ -1,16 +1,20 @@
 # Lord of the Hyrox
 
-Set the runner count, names, colors, and lap count. Each runner taps their tile to start, to count laps, and to restart after finishing. Each browser saves its own roster and timers.
+Open on one iPad in landscape while connected. Wait for **Offline ready** in setup, then test sound in Settings. If you add the app to the Home Screen, launch it there online once before relying on the cache. Use one tab throughout.
 
-To clear the roster and timers on the current device, open **Setup**, select **Restart app**, and confirm.
+1. Choose Event for separate runs and stations, Round for combined pairs, or Lap for individual laps. Edit distances and include reps and loads in exercise names. Save a template or repeat the last configuration.
+2. Set attendance and reserve spare tiles. Use distinct colors and names. Adjust individual work after setting the shared course.
+3. Open the board and start everyone, or select individual starts. Tap anywhere on your tile at each transition. The check and tone confirm acceptance. The default three-second guard also applies immediately after the start.
+4. Add late arrivals in spare positions. Confirm expansion if full. Keep the board visible when people approach. Standings and dialogs cover the tap targets while clocks run.
+5. Use Undo for corrections, missed boundaries and withdrawals. Enter cumulative elapsed seconds for manual edits. Unknown boundaries exclude the affected splits from awards. Only matching workouts share overall standings. Event comparisons use identical work at the same index.
+6. Pause only for group interruptions. Finish everyone locks existing finish times and marks unfinished athletes incomplete. Export results before starting fresh or leaving the session overnight.
 
-## Deploy to Cloudflare
+Only the current local day is recoverable. Local storage and the offline cache can be cleared by the browser. Templates and preferences are device-specific. Version 1 lap state is separate and cannot supply V2 split history.
 
-Install the [Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) and run these commands from this directory.
+## Development
 
-```sh
-cf auth login
-cf deploy ./public
-```
+The GitHub app is served directly from public/. The private deployment uses the same assets under dist/. Run node --test engine.test.mjs with modern Node. Serve over HTTPS or localhost. Increment the cache version in sw.js whenever shell assets change. See DEVELOPMENT.md for scope and hardware checks.
 
-The Worker is named `hyrox`. Cloudflare serves the `public` directory at `hyrox.<account-subdomain>.workers.dev`.
+## Cloudflare
+
+From an authenticated Cloudflare CLI environment, run cf auth login and cf deploy ./public to update the hyrox Worker. Its account-specific address is separate from the private deployment.
