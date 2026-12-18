@@ -17,4 +17,6 @@ The GitHub app is served directly from public/. The private deployment uses the 
 
 ## Cloudflare
 
-From an authenticated Cloudflare CLI environment, run cf auth login and cf deploy ./public to update the hyrox Worker. Its account-specific address is separate from the private deployment.
+The existing `hyrox` Worker is connected to GitHub on the `main` branch. Cloudflare Workers Builds runs `node --test engine.test.mjs` before deploying static assets from `public/` using `npx wrangler deploy` and `wrangler.jsonc`. Preview builds are disabled. The production URL is https://hyrox.nichols-jeff80.workers.dev.
+
+To deploy manually from an authenticated Wrangler CLI environment, run `npx wrangler deploy` in the repository root. Check the Worker’s Deployments tab for build status and rollback options.
